@@ -1,4 +1,3 @@
-# TODO: pkgs-pins -> pkgs-pins
 {
   description = "flake-parts module that deals with extra nixpkgs pins";
 
@@ -35,7 +34,15 @@
           '';
         };
 
+        # NOTE: better to just `nix shell` manually, avoiding nixpkgs as an input!
+        #
         # config.systems = inputs.nixpkgs.lib.systems.flakeExposed;
+        # config.perSystem = { pkgs, ... }: {
+        #   devShells.default = pkgs.mkShell {
+        #     # run with `treefmt`
+        #     packages = [ pkgs.nixfmt-tree ];
+        #   };
+        # };
         # config.perSystem = { pkgs, ... }: { formatter = pkgs.nixfmt-tree; };
       }
     );
