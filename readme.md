@@ -2,7 +2,7 @@
 
 Flake-parts module providing patterned `pkgs` derivations for each pinned `nixpkgs`
 
-By default, for each `nixpkgs-*` input, pkgs-pins supplies a corresponding `pkgs-*`.
+By default, for each `nixpkgs-*` input, pkgs-pins supplies a corresponding `pkgs-*` to values of `perSystem` and its related functions.
 
 <!-- appropriately suffixed -->
 <!-- -prefixed input. -->
