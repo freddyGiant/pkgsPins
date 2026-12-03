@@ -20,7 +20,7 @@ let
     genAttrs'
     mkIf
     mkDefault
-    optionalAttrs
+    # optionalAttrs
     ;
 
   mkPkgs = pkgsInput: system: import pkgsInput ({ inherit system; } // cfg.nixpkgsConfig);
@@ -37,18 +37,10 @@ let
 
   mkPins =
     system:
-    let
-      pkgsPins = genAttrs' pinNames (name: {
-        name = cfg.outputPrefix + name;
-        value = mkDefault (mkPkgs inputs.${cfg.inputPrefix + name} system);
-      });
-
-      # flake-utils handles nixpkgs → pkgs, but if no plain nixpkgs input is present, we need to provide one of the pins
-      arbitraryPkgs = optionalAttrs (!(inputs ? nixpkgs) && pinNames != [ ]) {
-        pkgs = mkDefault (mkPkgs inputs.${cfg.inputPrefix + builtins.head pinNames} system);
-      };
-    in
-    pkgsPins // arbitraryPkgs;
+    genAttrs' pinNames (name: {
+      name = cfg.outputPrefix + name;
+      value = mkDefault (mkPkgs inputs.${cfg.inputPrefix + name} system);
+    });
 in
 {
   config.flake.pkgsPins.pins = genAttrs cfg.systems mkPins;

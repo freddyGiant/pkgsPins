@@ -36,7 +36,7 @@
 
         # NOTE: better to just `nix shell` manually, avoiding nixpkgs as an input!
         #
-        # config.systems = inputs.nixpkgs.lib.systems.flakeExposed;
+        # config.systems = lib.systems.flakeExposed;
         # config.perSystem = { pkgs, ... }: {
         #   devShells.default = pkgs.mkShell {
         #     # run with `treefmt`
