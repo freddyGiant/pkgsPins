@@ -1,47 +1,67 @@
 # pkgs-pins
 
-Flake-parts module providing patterned `pkgs` derivations for each pinned `nixpkgs`
+<!-- flake-parts module providing patterned `pkgs` derivation results for each pinned `nixpkgs`. -->
+Automatically extends flake-parts's per-system `_module.args` with appropriate package sets for each of your `nixpkgs` pins.
 
-By default, for each `nixpkgs-*` input, pkgs-pins supplies a corresponding `pkgs-*` to values of `perSystem` and its related functions.
+## Example Usage
 
-<!-- appropriately suffixed -->
-<!-- -prefixed input. -->
-<!-- TODO: Document options -->
-
-## Usage
-
-Add this flake, flake-parts, and any nixpkgs pins to inputs and import the provided flake module.
+Add pkgs-pins as an input.
 
 ```nix
-# nixpkgs pins
-inputs.nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
-inputs.nixpkgs-0343e34.url = "nixpkgs/0343e3415784b2cd9c68924294794f7dbee12ab3";
-
 inputs.flake-parts.url = "github:hercules-ci/flake-parts";
-inputs.pkgs-pins = "github:freddyGiant/pkgs-pins"; # pkgs-pins
-
-outputs = inputs:
-inputs.flake-parts.lib.mkFlake { inherit inputs; } (
-  { inputs, ... }:
-  {
-    imports = [
-      inputs.pkgs-pins.flakeModules.modules # import the provided flake module
-      # ...
-    ];
-    # ...
-  }
-);
+# ...
+inputs.pkgs-pins.url = "github:freddyGiant/pkgs-pins";
+inputs.pkgs-pins.inputs.flake-parts.follows = "flake-parts"; # or equivalent, recommended
 ```
 
-pkgs-pins will set `config.flake.pkgs-pins` as an output on *your* flake. You can thus access pins via `inputs.self.pkgs-pins.${system}`. pkgs-pins will also modify `_module.args` such that the pkgs pins will be provided as arguments to the function in `perSystem` alongside `pkgs`.
-
-Later, you may write something like
+Then, in a flake module, import the pkgs-pins module.
 
 ```nix
-nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-  specialArgs = { inherit inputs; } // inputs.self.pkgs-pins."x86_64-linux";
-  # ...
+imports = [ inputs.pkgs-pins.flakeModules.modules ];
+```
+
+Then, for each pinned nixpkgs input you have...
+
+```nix
+inputs.nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
+inputs.nixpkgs-0343e34.url = "nixpkgs/0343e3415784b2cd9c68924294794f7dbee12ab3";
+```
+
+pkgs-pins will supply a corresponding `pkgs` input to `perSystem` modules.
+
+```nix
+perSystem = {
+  pkgs-unstable,
+  nixpkgs-0343e34,
+  lib,
+  ...
+}:
+{
+  # your module here!
+}
+```
+
+pkgs-pins also supplies each `pkgs` as an output on *your* flake. Thus, you can
+do something like
+
+```nix
+nixosConfigurations.amdLinuxLaptop = nixpkgs.lib.nixosSystem {
+  specialArgs = inputs.self.pkgs-pins."x86_64-linux";
 };
 ```
 
-Now your NixOS Configuration modules can take `pkgs-*` pinned inputs!
+to make the pins available to other kinds of modules.
+
+## Configuration
+
+If you label your `nixpkgs` inputs with differently, use
+`config.pkgsPins.inputPrefix` (default: `nixpkgs-`). If you want the `pkgs` args
+provided with a different prefix, use `config.pkgsPins.outputPrefix` (default:
+`pkgs-`).
+
+pkgs-pins provides `pkgs` to `perSystem` as values under [flake-parts's per-system
+`_module.args`](https://flake.parts/module-arguments.html) with `mkDefault`;
+that is, you can override the pins if you please.
+
+todo: insert options docs
+
