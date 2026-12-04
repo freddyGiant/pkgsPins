@@ -24,16 +24,15 @@ Then, for each pinned nixpkgs input you have...
 
 ```nix
 inputs.nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
-inputs.nixpkgs-0343e34.url = "nixpkgs/0343e3415784b2cd9c68924294794f7dbee12ab3";
+inputs.nixpkgs-0343e341.url = "nixpkgs/0343e3415784b2cd9c68924294794f7dbee12ab3";
 ```
 
-pkgs-pins will supply a corresponding `pkgs` input to `perSystem` modules.
+pkgs-pins will pass a corresponding `pkgs` package set to `perSystem` modules.
 
 ```nix
 perSystem = {
   pkgs-unstable,
-  nixpkgs-0343e34,
-  lib,
+  pkgs-0343e341,
   ...
 }:
 {
@@ -54,14 +53,15 @@ to make the pins available to other kinds of modules.
 
 ## Configuration
 
-If you label your `nixpkgs` inputs with differently, use
+If you label your `nixpkgs` inputs differently, use
 `config.pkgsPins.inputPrefix` (default: `nixpkgs-`). If you want the `pkgs` args
 provided with a different prefix, use `config.pkgsPins.outputPrefix` (default:
 `pkgs-`).
 
-pkgs-pins provides `pkgs` to `perSystem` as values under [flake-parts's per-system
+pkgs-pins provides `pkgs` to `perSystem` as values in [flake-parts's per-system
 `_module.args`](https://flake.parts/module-arguments.html) with `mkDefault`;
 that is, you can override the pins if you please.
 
-todo: insert options docs
+## Possible Contributions
 
+- input/package-set construction could be generalized to `sed`-like regex matching
