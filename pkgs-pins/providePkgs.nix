@@ -20,10 +20,10 @@ let
     genAttrs'
     mkIf
     mkDefault
-    # optionalAttrs
     ;
 
-  mkPkgs = pkgsInput: system: import pkgsInput ({ inherit system; } // cfg.nixpkgsConfig);
+  mkPkgs = nixpkgsInput: system:
+    import nixpkgsInput ({ inherit system; } // cfg.nixpkgsConfig);
 
   pinNames =
     let
