@@ -1,23 +1,23 @@
-# pkgs-pins
+# pkgsPins
 
 <!-- flake-parts module providing patterned `pkgs` derivation results for each pinned `nixpkgs`. -->
 Automatically extends flake-parts's per-system `_module.args` with appropriate package sets for each of your `nixpkgs` pins.
 
 ## Example Usage
 
-Add pkgs-pins as an input.
+Add pkgsPins as an input.
 
 ```nix
 inputs.flake-parts.url = "github:hercules-ci/flake-parts";
 # ...
-inputs.pkgs-pins.url = "github:freddyGiant/pkgs-pins";
-inputs.pkgs-pins.inputs.flake-parts.follows = "flake-parts"; # or equivalent, recommended
+inputs.pkgsPins = "github:freddyGiant/pkgsPins
+inputs.pkgsPins = "flake-parts"; # or equivalent, recommended
 ```
 
-Then, in a flake module, import the pkgs-pins module.
+Then, in a flake module, import the pkgsPins module.
 
 ```nix
-imports = [ inputs.pkgs-pins.flakeModules.modules ];
+imports = [ inputs.pkgsPins.flakeModules.modules ];
 ```
 
 Then, for each pinned nixpkgs input you have...
@@ -27,7 +27,7 @@ inputs.nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
 inputs.nixpkgs-0343e341.url = "nixpkgs/0343e3415784b2cd9c68924294794f7dbee12ab3";
 ```
 
-pkgs-pins will pass a corresponding `pkgs` package set to `perSystem` modules.
+pkgsPins will pass a corresponding `pkgs` package set to `perSystem` modules.
 
 ```nix
 perSystem = {
@@ -40,12 +40,12 @@ perSystem = {
 }
 ```
 
-pkgs-pins also supplies each `pkgs` as an output on *your* flake. Thus, you can
+pkgsPins also supplies each `pkgs` as an output on *your* flake. Thus, you can
 do something like
 
 ```nix
 nixosConfigurations.amdLinuxLaptop = nixpkgs.lib.nixosSystem {
-  specialArgs = inputs.self.pkgs-pins."x86_64-linux";
+  specialArgs = inputs.self.pkgsPins."x86_64-linux";
 };
 ```
 
@@ -58,7 +58,7 @@ If you label your `nixpkgs` inputs differently, use
 provided with a different prefix, use `config.pkgsPins.outputPrefix` (default:
 `pkgs-`).
 
-pkgs-pins provides `pkgs` to `perSystem` as values in [flake-parts's per-system
+pkgsPins provides `pkgs` to `perSystem` as values in [flake-parts's per-system
 `_module.args`](https://flake.parts/module-arguments.html) with `mkDefault`;
 that is, you can override the pins if you please.
 

@@ -2,9 +2,9 @@
   inputs = {
     nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    pkgs-pins.url = "github:freddyGiant/pkgs-pins";
+    pkgsPins.url = "github:freddyGiant/pkgsPins";
 
-    pkgs-pins.inputs.flake-parts.follows = "flake-parts";
+    pkgsPins.inputs.flake-parts.follows = "flake-parts";
   };
 
   outputs =
@@ -16,7 +16,7 @@
         ...
       }:
       {
-        imports = [ inputs.pkgs-pins.flakeModules.default ];
+        imports = [ inputs.pkgsPins.flakeModules.default ];
 
         systems = lib.systems.flakeExposed;
         perSystem = { pkgs-unstable, ... }: {
